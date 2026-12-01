@@ -2,12 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Sloyka\Frontend;
+namespace Sloyka\Frontend\Pages;
+
+use Sloyka\Core\Arrayable;
 
 /*
  * Снимок экспортированных значений, не удерживает DTO или исходные references.
  */
-final readonly class PageResult
+final readonly class PageResult implements HasFlashDataContract
 {
     /**
      * @var array<string, mixed>
@@ -15,17 +17,17 @@ final readonly class PageResult
     public array $props;
 
     /**
-     * @var class-string<PagePropsContract>|null
+     * @var class-string<Arrayable>|null
      */
     public ?string $propsClass;
 
     /**
-     * @param array<string, mixed>|PagePropsContract $props
+     * @param array<string, mixed>|Arrayable $props
      */
-    public function __construct(public string $component, array|PagePropsContract $props = [])
+    public function __construct(public string $component, array|Arrayable $props = [])
     {
-        $this->propsClass = $props instanceof PagePropsContract ? $props::class : null;
-        $this->props = PropsSerializer::export($props instanceof PagePropsContract ? $props->toArray() : $props);
+        $this->propsClass = $props instanceof Arrayable ? $props::class : null;
+        $this->props = PropsSerializer::export($props instanceof Arrayable ? $props->toArray() : $props);
     }
 
     /**

@@ -3,19 +3,19 @@
 declare(strict_types=1);
 
 use Sloyka\Frontend\Page;
-use Sloyka\Frontend\PageFlash;
-use Sloyka\Frontend\PageNavigation;
-use Sloyka\Frontend\PagePropsContract;
-use Sloyka\Frontend\PageResult;
-use Sloyka\Frontend\PropsSerializer;
-use Sloyka\Http\FlashScope;
+use Sloyka\Frontend\Pages\PageFlash;
+use Sloyka\Frontend\Pages\PageNavigation;
+use Sloyka\Core\Arrayable;
+use Sloyka\Frontend\Pages\PageResult;
+use Sloyka\Frontend\Pages\PropsSerializer;
+use Sloyka\Http\Flash\FlashScope;
 
 /**
- * @param array<string, mixed>|PagePropsContract $props
+ * @param array<string, mixed>|Arrayable $props
  *
  * @return ($component is null ? PageFlash : PageResult)
  */
-function page(?string $component = null, array|PagePropsContract $props = []): PageFlash|PageResult
+function page(?string $component = null, array|Arrayable $props = []): PageFlash|PageResult
 {
     return $component === null ? new PageFlash() : Page::render($component, $props);
 }
@@ -23,7 +23,7 @@ function page(?string $component = null, array|PagePropsContract $props = []): P
 /**
  * @param array<string, mixed> $parameters
  */
-function to_route(string $name, array $parameters = []): PageNavigation
+function toRoute(string $name, array $parameters = []): PageNavigation
 {
     return new PageNavigation($name, $parameters);
 }

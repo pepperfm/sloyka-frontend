@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Sloyka\Frontend;
+namespace Sloyka\Frontend\Pages;
 
-final readonly class PageFlash
+final readonly class PageFlash implements HasFlashDataContract
 {
     /**
      * @var array<string, mixed>

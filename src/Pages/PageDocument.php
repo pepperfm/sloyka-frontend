@@ -2,7 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Sloyka\Frontend;
+namespace Sloyka\Frontend\Pages;
+
+use Sloyka\Frontend\Vite\ViteAssets;
 
 final class PageDocument
 {

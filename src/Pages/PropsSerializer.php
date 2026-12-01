@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sloyka\Frontend;
+namespace Sloyka\Frontend\Pages;
 
 /*
  * Ограниченная wire-форма: map/list/scalar, без неявного экспорта объектов.

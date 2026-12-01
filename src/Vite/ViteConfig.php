@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sloyka\Frontend;
+namespace Sloyka\Frontend\Vite;
 
 /*
  * Явный production build root или доверенный локальный dev origin.

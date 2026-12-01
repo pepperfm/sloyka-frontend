@@ -2,7 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Sloyka\Frontend;
+namespace Sloyka\Frontend\Pages;
+
+use Sloyka\Core\Arrayable;
 
 /*
  * Одноразовая декларация и frozen snapshot для runtime и metadata.
@@ -10,7 +12,7 @@ namespace Sloyka\Frontend;
 final class PageRegistry
 {
     /**
-     * @var array<string, class-string<PagePropsContract>|null>
+     * @var array<string, class-string<Arrayable>|null>
      */
     private array $pages = [];
 
@@ -21,7 +23,7 @@ final class PageRegistry
     }
 
     /**
-     * @param class-string<PagePropsContract>|null $propsClass null означает явный literal map
+     * @param class-string<Arrayable>|null $propsClass null означает явный literal map
      */
     public function add(string $component, ?string $propsClass = null): void
     {
@@ -35,7 +37,7 @@ final class PageRegistry
             throw new \InvalidArgumentException('Invalid or duplicate page declaration.');
         }
         if ($propsClass !== null) {
-            if (!class_exists($propsClass) || !is_subclass_of($propsClass, PagePropsContract::class)) {
+            if (!class_exists($propsClass) || !is_subclass_of($propsClass, Arrayable::class)) {
                 throw new \InvalidArgumentException('Invalid or duplicate page declaration.');
             }
             $reflection = new \ReflectionClass($propsClass);
@@ -56,7 +58,7 @@ final class PageRegistry
     }
 
     /**
-     * @return list<array{component: string, propsClass: class-string<PagePropsContract>|null}>
+     * @return list<array{component: string, propsClass: class-string<Arrayable>|null}>
      */
     public function metadata(): array
     {

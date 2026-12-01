@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Sloyka\Frontend;
+namespace Sloyka\Frontend\Pages;
 
-use Sloyka\Routing\RouteRegistry;
-use Sloyka\Routing\UrlGenerator;
+use Sloyka\Routing\Routes\RouteRegistry;
+use Sloyka\Routing\Url\UrlGenerator;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 

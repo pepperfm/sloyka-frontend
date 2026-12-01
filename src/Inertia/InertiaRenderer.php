@@ -2,12 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Sloyka\Frontend;
+namespace Sloyka\Frontend\Inertia;
 
-use Sloyka\Http\FlashData;
-use Sloyka\Http\FlashScope;
-use Sloyka\Http\RequestTransport;
-use Sloyka\Http\ResultResolverContract;
+use Sloyka\Frontend\Page;
+use Sloyka\Frontend\Pages\PageDocument;
+use Sloyka\Frontend\Pages\PageFlash;
+use Sloyka\Frontend\Pages\PageNavigation;
+use Sloyka\Frontend\Pages\PageRedirect;
+use Sloyka\Frontend\Pages\PageRegistry;
+use Sloyka\Frontend\Pages\PageResult;
+use Sloyka\Frontend\Pages\PropsSerializer;
+use Sloyka\Frontend\Vite\ViteResolver;
+use Sloyka\Http\Flash\FlashData;
+use Sloyka\Http\Flash\FlashScope;
+use Sloyka\Http\Transport\RequestTransport;
+use Sloyka\Http\Response\ResultResolverContract;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
