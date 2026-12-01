@@ -5,12 +5,12 @@ declare(strict_types=1);
 namespace Sloyka\Frontend;
 
 use Sloyka\Http\RequestTransport;
-use Sloyka\Http\ResultResolver;
+use Sloyka\Http\ResultResolverContract;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-final readonly class InertiaRenderer implements ResultResolver
+final readonly class InertiaRenderer implements ResultResolverContract
 {
     public function __construct(
         private PageRegistry $registry,
@@ -27,7 +27,9 @@ final readonly class InertiaRenderer implements ResultResolver
         return $this->render($request, $result);
     }
 
-    /** @param array<string, string> $errors Явные protocol props, не пользовательский export. */
+    /**
+     * @param array<string, string> $errors явные protocol props, не пользовательский export
+     */
     public function render(Request $request, PageResult $result, array $errors = [], ?string $csrf = null): Response
     {
         $this->registry->assertPage($result);
@@ -36,7 +38,7 @@ final readonly class InertiaRenderer implements ResultResolver
         if (
             !str_starts_with($url, '/')
             || str_starts_with($url, '//')
-            || preg_match('/[\\\\\\x00-\\x20\\x7f]/', $url) === 1
+            || preg_match('/[\\\\\x00-\x20\x7f]/', $url) === 1
         ) {
             throw new \LogicException('Unsafe page URL.');
         }

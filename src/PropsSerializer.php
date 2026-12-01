@@ -4,15 +4,20 @@ declare(strict_types=1);
 
 namespace Sloyka\Frontend;
 
-/* Ограниченная wire-форма: map/list/scalar, без неявного экспорта объектов. */
+/*
+ * Ограниченная wire-форма: map/list/scalar, без неявного экспорта объектов.
+ */
 final class PropsSerializer
 {
     private const int MAX_DEPTH = 32;
+
     private const int MAX_NODES = 10000;
+
     private const int MAX_JS_INTEGER = 9007199254740991;
 
     /**
      * @param array<array-key, mixed> $props
+     *
      * @return array<string, mixed>
      */
     public static function export(array $props): array

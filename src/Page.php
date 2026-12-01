@@ -6,8 +6,10 @@ namespace Sloyka\Frontend;
 
 final class Page
 {
-    /** @param PageProps|array<string, mixed> $props */
-    public static function render(string $component, PageProps|array $props = []): PageResult
+    /**
+     * @param array<string, mixed>|PagePropsContract $props
+     */
+    public static function render(string $component, array|PagePropsContract $props = []): PageResult
     {
         return new PageResult($component, $props);
     }

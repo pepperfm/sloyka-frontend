@@ -4,14 +4,16 @@ declare(strict_types=1);
 
 namespace Sloyka\Frontend;
 
-use Sloyka\Core\Module;
+use Sloyka\Core\ModuleContract;
 use Sloyka\Core\Registration;
 
 use function DI\autowire;
 use function DI\value;
 
-/* Опциональный frontend: декларация страниц не загружает build manifest. */
-final readonly class FrontendModule implements Module
+/*
+ * Опциональный frontend: декларация страниц не загружает build manifest.
+ */
+final readonly class FrontendModule implements ModuleContract
 {
     public function __construct(private string $pages, private ViteConfig $vite)
     {
@@ -22,7 +24,9 @@ final readonly class FrontendModule implements Module
         return 'frontend';
     }
 
-    /** @return list<string> */
+    /**
+     * @return list<string>
+     */
     public function dependencies(): array
     {
         return ['routing'];
@@ -33,7 +37,7 @@ final readonly class FrontendModule implements Module
         if (!is_file($this->pages) || !is_readable($this->pages)) {
             throw new \InvalidArgumentException('Pages file is not readable.');
         }
-        $declare = (static fn (string $file): mixed => require $file)($this->pages);
+        $declare = (static fn(string $file): mixed => require $file)($this->pages);
         if (!$declare instanceof \Closure) {
             throw new \InvalidArgumentException('Pages file must return a Closure.');
         }

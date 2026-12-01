@@ -4,14 +4,25 @@ declare(strict_types=1);
 
 namespace Sloyka\Frontend;
 
-/* Одноразовая декларация и frozen snapshot для runtime и metadata. */
+/*
+ * Одноразовая декларация и frozen snapshot для runtime и metadata.
+ */
 final class PageRegistry
 {
-    /** @var array<string, class-string<PageProps>|null> */
+    /**
+     * @var array<string, class-string<PagePropsContract>|null>
+     */
     private array $pages = [];
+
     private bool $frozen = false;
 
-    /** @param class-string<PageProps>|null $propsClass Null означает явный literal map. */
+    private function __clone()
+    {
+    }
+
+    /**
+     * @param class-string<PagePropsContract>|null $propsClass null означает явный literal map
+     */
     public function add(string $component, ?string $propsClass = null): void
     {
         if ($this->frozen) {
@@ -24,7 +35,7 @@ final class PageRegistry
             throw new \InvalidArgumentException('Invalid or duplicate page declaration.');
         }
         if ($propsClass !== null) {
-            if (!class_exists($propsClass) || !is_subclass_of($propsClass, PageProps::class)) {
+            if (!class_exists($propsClass) || !is_subclass_of($propsClass, PagePropsContract::class)) {
                 throw new \InvalidArgumentException('Invalid or duplicate page declaration.');
             }
             $reflection = new \ReflectionClass($propsClass);
@@ -36,13 +47,17 @@ final class PageRegistry
         $this->pages[$component] = $propsClass;
     }
 
-    /** @internal */
+    /**
+     * @internal
+     */
     public function freeze(): void
     {
         $this->frozen = true;
     }
 
-    /** @return list<array{component: string, propsClass: class-string<PageProps>|null}> */
+    /**
+     * @return list<array{component: string, propsClass: class-string<PagePropsContract>|null}>
+     */
     public function metadata(): array
     {
         $result = [];
@@ -61,9 +76,5 @@ final class PageRegistry
         ) {
             throw new \LogicException('Unknown page or mismatched props contract.');
         }
-    }
-
-    private function __clone()
-    {
     }
 }
